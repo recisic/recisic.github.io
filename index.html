@@ -3,371 +3,398 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Juno Nam is a PhD candidate at MIT working on machine learning for molecules and materials.">
-    <meta name="theme-color" content="#fafafa">
+    <meta name="description" content="Juno Nam is a PhD student at MIT building fast simulators of molecules and materials, and aligning them to reality.">
+    <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1c1e20" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Juno Nam">
+    <meta property="og:description" content="I build fast simulators of molecules and materials, and align them to reality.">
+    <meta property="og:url" content="https://junonam.com/">
+    <meta property="og:image" content="https://junonam.com/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Juno Nam</title>
+    <link rel="icon" href="icon.png" type="image/png" sizes="180x180">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;1,400&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
     <style>
         :root {
-            color-scheme: light;
-            --page: #fafafa;
+            color-scheme: light dark;
+            --page: #fcfcfc;
             --ink: #202020;
             --muted: #5f5f5f;
-            --line: #d8d8d8;
-            --accent: #4f6f88;
-            --selection: #dce7ee;
+            --quiet: #707070;
+            --line: #c3c9ce;
+            --selection: #e2e2e2;
+            --sans: "IBM Plex Sans", system-ui, sans-serif;
+            --mono: "IBM Plex Mono", ui-monospace, monospace;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --page: #1c1e20;
+                --ink: #e6e6e6;
+                --muted: #a8abad;
+                --quiet: #94989a;
+                --line: #50565b;
+                --selection: #484b4e;
+            }
         }
 
         * {
             box-sizing: border-box;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
             margin: 0;
+            padding: clamp(48px, 11vw, 88px) 24px clamp(44px, 8vw, 64px);
             background: var(--page);
             color: var(--ink);
-            font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            font-size: 15px;
-            line-height: 1.75;
-            text-rendering: optimizeLegibility;
-            -webkit-font-smoothing: antialiased;
+            font-family: var(--sans);
+            font-size: 16.5px;
+            line-height: 1.6;
         }
 
         ::selection {
             background: var(--selection);
         }
 
-        a {
-            color: inherit;
-        }
-
-        a:focus-visible {
-            outline: 1px dashed var(--accent);
-            outline-offset: 4px;
-        }
-
-        .page {
-            width: min(100% - 48px, 680px);
-            margin-inline: auto;
-            padding-block: 64px 80px;
-        }
-
-        .section + .section {
-            margin-top: 88px;
-        }
-
-        .intro-copy {
-            max-width: 640px;
-        }
-
         h1,
         h2,
         h3,
-        p {
-            margin-top: 0;
+        p,
+        ul,
+        blockquote {
+            margin: 0;
+            padding: 0;
+            font-size: 1em;
         }
 
-        h1,
-        h2 {
-            margin-bottom: 26px;
-            font-size: 1rem;
-            font-weight: 600;
-            line-height: 1.5;
+        ul {
+            list-style: none;
         }
 
-        .bio {
-            color: var(--ink);
+        a {
+            color: inherit;
+            text-decoration: underline 1px var(--line);
+            text-underline-offset: 4px;
         }
 
-        .bio p {
-            margin-bottom: 22px;
+        a:hover {
+            text-decoration-color: currentColor;
         }
 
-        .text-link,
-        .publication-title a,
-        .all-publications {
-            text-decoration-line: underline;
-            text-decoration-color: var(--line);
-            text-decoration-thickness: 1px;
-            text-underline-offset: 3px;
-            transition: color 160ms ease, text-decoration-color 160ms ease;
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--ink);
+            outline-offset: 3px;
+            border-radius: 2px;
         }
 
-        .text-link:hover,
-        .publication-title a:hover,
-        .all-publications:hover {
-            color: var(--accent);
-            text-decoration-color: var(--accent);
+        .nowrap {
+            white-space: nowrap;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            user-select: none;
+        }
+
+        /* Layout: labels on the left, content on the right */
+
+        .page {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(56px, 9vw, 76px);
+            max-width: 812px;
+            margin-inline: auto;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 140px minmax(0, 1fr);
+            gap: 10px 32px;
+        }
+
+        /* Intro */
+
+        .intro {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .intro p {
+            text-wrap: pretty;
         }
 
         .contact-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px 24px;
-            margin: 30px 0 0;
-            padding: 0;
-            list-style: none;
-            font-size: inherit;
+            column-gap: clamp(16px, 2.2vw, 26px);
+            margin-block: -9px;
         }
 
         .contact-links a {
-            color: var(--ink);
-            text-decoration-line: underline;
-            text-decoration-color: var(--line);
-            text-underline-offset: 3px;
+            display: inline-block;
+            padding-block: 9px;
         }
 
-        .section-heading {
+        /* Selected works */
+
+        .works {
             display: flex;
+            flex-direction: column;
+            gap: 34px;
+        }
+
+        .works-heading {
             align-items: baseline;
-            justify-content: space-between;
-            gap: 24px;
-            margin-bottom: 26px;
-        }
-
-        .section-heading h2 {
-            margin-bottom: 0;
-        }
-
-        .all-publications {
-            flex: none;
-            color: var(--muted);
-            font-size: 0.85rem;
-        }
-
-        .publication-list {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .publication {
-            position: relative;
-            padding-left: 18px;
-        }
-
-        .publication + .publication {
-            margin-top: 22px;
-        }
-
-        .publication::before {
-            content: "";
-            position: absolute;
-            top: 0.32em;
-            left: 0;
-            width: 1px;
-            height: 14px;
-            background: var(--muted);
-            opacity: 0.55;
-        }
-
-        .publication-title {
-            margin-bottom: 2px;
-            font-size: inherit;
-            font-weight: 400;
             line-height: 1.5;
         }
 
-        .publication-title a {
+        .year {
+            color: var(--muted);
+            line-height: 1.3;
+        }
+
+        .papers {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .paper-title {
+            margin-bottom: 4px;
+            font-weight: 400;
+            line-height: 1.3;
+            text-wrap: pretty;
+        }
+
+        .paper-title a:not(:hover) {
             text-decoration-color: transparent;
         }
 
-        .publication-meta {
-            margin: 0;
-            color: var(--muted);
-            font-size: 0.85rem;
-            line-height: 1.65;
-        }
-
-        .site-footer {
+        .paper-meta {
             display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            width: min(100% - 48px, 680px);
-            margin-inline: auto;
-            padding-block: 24px 48px;
-            border-top: 1px solid var(--line);
+            flex-wrap: wrap;
+            align-items: baseline;
+            column-gap: 16px;
             color: var(--muted);
+            font-size: 0.882em;
+            line-height: 1.4;
         }
 
-        .completion-quote {
-            flex: 1;
-            margin: 0;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.78rem;
+        .repo {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 5px;
+            font-family: var(--mono);
+            font-size: 0.87em;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .repo svg {
+            position: relative;
+            top: 0.15em;
+            flex: none;
+            width: 0.9em;
+            height: 0.9em;
+            fill: var(--line);
+        }
+
+        .repo span {
+            text-decoration: underline 1px var(--line);
+            text-underline-offset: 4px;
+        }
+
+        .repo:hover {
+            color: var(--ink);
+        }
+
+        .repo:hover svg {
+            fill: currentColor;
+        }
+
+        .repo:hover span {
+            text-decoration-color: currentColor;
+        }
+
+        /* Quote */
+
+        .closing {
+            color: var(--quiet);
+            font-family: var(--mono);
+            font-size: 0.75em;
             line-height: 1.65;
         }
 
-        .completion-quote p {
-            display: block;
-            margin: 0;
+        .quote {
+            min-height: 100px;
+            padding-right: 47px;
+            cursor: pointer;
+        }
+
+        .quote-text {
+            margin-bottom: 8px;
             font-style: italic;
         }
 
-        .completion-quote cite {
-            display: block;
-            margin-top: 4px;
+        .quote cite {
             font-style: normal;
-            opacity: 0.72;
         }
 
-        .quote-refresh {
-            display: grid;
-            flex: none;
-            align-self: flex-start;
-            place-items: center;
-            width: 28px;
-            height: 28px;
-            margin: -4px 0 0;
-            padding: 0;
-            border: 1px solid transparent;
-            border-radius: 50%;
-            background: transparent;
-            color: var(--muted);
+        .resample {
+            margin: -12px -10px;
+            padding: 12px 10px;
+            border: 0;
+            background: none;
+            color: inherit;
             font: inherit;
-            font-size: 0.95rem;
-            line-height: 1;
+            text-decoration: underline 1px var(--line);
+            text-underline-offset: 4px;
             cursor: pointer;
-            opacity: 0.44;
-            transition: color 160ms ease, border-color 160ms ease, opacity 160ms ease;
         }
 
-        .quote-refresh:hover {
-            border-color: var(--line);
-            color: var(--accent);
-            opacity: 0.9;
+        .resample:hover,
+        .resample:focus-visible {
+            color: var(--ink);
+            text-decoration-color: currentColor;
         }
 
-        .quote-refresh:focus-visible {
-            outline: 1px dashed var(--accent);
-            outline-offset: 3px;
-            opacity: 1;
-        }
-
-        @media (max-width: 720px) {
-            .page {
-                width: min(100% - 32px, 680px);
-                padding-block: 38px 70px;
+        @media (max-width: 659px) {
+            .row {
+                grid-template-columns: minmax(0, 1fr);
             }
 
-            .section + .section {
-                margin-top: 76px;
+            .works-heading {
+                grid-template-columns: auto auto;
+                justify-content: space-between;
             }
 
-            .section-heading {
-                align-items: flex-end;
-            }
-
-            .all-publications {
-                max-width: 115px;
-                text-align: right;
-                line-height: 1.45;
-            }
-
-            .site-footer {
-                width: min(100% - 32px, 680px);
-                padding-bottom: 36px;
-            }
-
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                transition-duration: 0.01ms !important;
+            .closing .quote {
+                order: -1;
             }
         }
     </style>
 </head>
 <body>
-    <main class="page">
-        <section class="section" id="about" aria-labelledby="about-heading">
-            <div class="intro-copy">
-                <h1 id="about-heading">Juno Nam</h1>
-                <div class="bio">
-                    <p>
-                        I’m a fourth-year PhD student in MIT DMSE, advised by
-                        <a class="text-link" href="https://gomezbombarelli.mit.edu" target="_blank" rel="noopener noreferrer">Rafael Gómez-Bombarelli</a>,
-                        and a part-time student researcher on the
-                        <a class="text-link" href="https://fair-chem.github.io" target="_blank" rel="noopener noreferrer">FAIR Chemistry</a>
-                        team at Meta, working with
-                        <a class="text-link" href="https://bkmi.github.io/" target="_blank" rel="noopener noreferrer">Ben Miller</a>.
-                    </p>
-                    <p>
-                        I study atomic motion in molecules and materials using ML interatomic potentials, free energy methods, and generative modeling.
-                    </p>
-                </div>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="github-mark" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></symbol>
+    </svg>
+
+    <div class="page">
+        <header class="row">
+            <h1>Juno Nam</h1>
+            <div class="intro">
+                <p>
+                    I’m a final-year PhD student in MIT DMSE, advised by
+                    <a href="https://gomezbombarelli.mit.edu" target="_blank" rel="noopener noreferrer">Rafael <span class="nowrap">Gómez-Bombarelli</span></a>.
+                    I build fast simulators of molecules and materials, and align them to reality.
+                    My work combines ML interatomic potentials, free energy methods, and generative modeling.
+                </p>
+                <p>
+                    I interned twice at
+                    <a href="https://facebookresearch.github.io/fairchem/" target="_blank" rel="noopener noreferrer">FAIR Chemistry</a>,
+                    Meta Superintelligence Labs, with
+                    <a href="https://bkmi.github.io/" target="_blank" rel="noopener noreferrer">Ben Miller</a>.
+                </p>
                 <ul class="contact-links" aria-label="Contact and profiles">
-                    <li><a class="email-link" id="email-link" href="#" data-user="junonam" data-domain="mit.edu">Email</a></li>
+                    <li><a id="email-link" href="#" data-user="junonam" data-domain="mit.edu">Email</a></li>
                     <li><a href="https://www.linkedin.com/in/junonam/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                     <li><a href="https://scholar.google.com/citations?user=xY8pXzUAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
                     <li><a href="https://github.com/recisic" target="_blank" rel="noopener noreferrer">GitHub</a></li>
                 </ul>
             </div>
-        </section>
+        </header>
 
-        <section class="section" id="publications" aria-labelledby="publications-heading">
-            <div class="section-heading">
-                <h2 id="publications-heading">Selected Works</h2>
-                <a class="all-publications" href="https://scholar.google.com/citations?user=xY8pXzUAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">All publications</a>
+        <main class="works">
+            <div class="row works-heading">
+                <h2>Selected works</h2>
+                <p><a href="https://scholar.google.com/citations?user=xY8pXzUAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">All publications</a></p>
             </div>
 
-            <ul class="publication-list">
-                <li class="publication">
-                    <h3 class="publication-title"><a href="https://arxiv.org/abs/2608.14502" target="_blank" rel="noopener noreferrer">Universal Thermodynamic Interatomic Potentials for Crystalline Materials</a></h3>
-                    <p class="publication-meta">Preprint · 2026</p>
-                </li>
+                <div class="row">
+                    <p class="year">2026</p>
+                    <ul class="papers">
+                        <li>
+                            <h3 class="paper-title"><a href="https://arxiv.org/abs/2608.14502" target="_blank" rel="noopener noreferrer">Universal Thermodynamic Interatomic Potentials for Crystalline Materials</a></h3>
+                            <p class="paper-meta">
+                                <span>Preprint</span>
+                                <a class="repo" href="https://github.com/learningmatter-mit/tips" target="_blank" rel="noopener noreferrer" aria-label="tips on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github-mark"></use></svg><span>tips</span></a>
+                            </p>
+                        </li>
+                        <li>
+                            <h3 class="paper-title"><a href="https://arxiv.org/abs/2510.11923" target="_blank" rel="noopener noreferrer">Enhancing <span class="nowrap">Diffusion-Based</span> Sampling with Molecular Collective Variables</a></h3>
+                            <p class="paper-meta">
+                                <span>International Conference on Learning Representations</span>
+                                <a class="repo" href="https://github.com/facebookresearch/wt-asbs" target="_blank" rel="noopener noreferrer" aria-label="wt-asbs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github-mark"></use></svg><span>wt-asbs</span></a>
+                            </p>
+                        </li>
+                    </ul>
+                </div>
 
-                <li class="publication">
-                    <h3 class="publication-title"><a href="https://arxiv.org/abs/2510.11923" target="_blank" rel="noopener noreferrer">Enhancing Diffusion-Based Sampling with Molecular Collective Variables</a></h3>
-                    <p class="publication-meta">International Conference on Learning Representations · 2026</p>
-                </li>
+                <div class="row">
+                    <p class="year">2025</p>
+                    <ul class="papers">
+                        <li>
+                            <h3 class="paper-title"><a href="https://www.nature.com/articles/s42256-025-01125-4" target="_blank" rel="noopener noreferrer">Flow Matching for Accelerated Simulation of Atomic Transport in Crystalline Materials</a></h3>
+                            <p class="paper-meta">
+                                <span>Nature Machine Intelligence</span>
+                                <a class="repo" href="https://github.com/learningmatter-mit/liflow" target="_blank" rel="noopener noreferrer" aria-label="liflow on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github-mark"></use></svg><span>liflow</span></a>
+                            </p>
+                        </li>
+                        <li>
+                            <h3 class="paper-title"><a href="https://www.nature.com/articles/s41467-025-59543-2" target="_blank" rel="noopener noreferrer">Interpolation and Differentiation of Alchemical Degrees of Freedom in Machine Learning Interatomic Potentials</a></h3>
+                            <p class="paper-meta">
+                                <span>Nature Communications</span>
+                                <a class="repo" href="https://github.com/learningmatter-mit/alchemical-mlip" target="_blank" rel="noopener noreferrer" aria-label="alchemical-mlip on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github-mark"></use></svg><span>alchemical-mlip</span></a>
+                            </p>
+                        </li>
+                        <li>
+                            <h3 class="paper-title"><a href="https://pubs.acs.org/doi/10.1021/acs.jpclett.5c02620" target="_blank" rel="noopener noreferrer">Transferable Learning of Reaction Pathways from Geometric Priors</a></h3>
+                            <p class="paper-meta">
+                                <span>Journal of Physical Chemistry Letters</span>
+                                <a class="repo" href="https://github.com/learningmatter-mit/mepin" target="_blank" rel="noopener noreferrer" aria-label="mepin on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github-mark"></use></svg><span>mepin</span></a>
+                            </p>
+                        </li>
+                    </ul>
+                </div>
 
-                <li class="publication">
-                    <h3 class="publication-title"><a href="https://www.nature.com/articles/s42256-025-01125-4" target="_blank" rel="noopener noreferrer">Flow Matching for Accelerated Simulation of Atomic Transport in Crystalline Materials</a></h3>
-                    <p class="publication-meta">Nature Machine Intelligence · 2025</p>
-                </li>
+                <div class="row">
+                    <p class="year">2024</p>
+                    <ul class="papers">
+                        <li>
+                            <h3 class="paper-title"><a href="https://pubs.acs.org/doi/10.1021/acs.jctc.4c00435" target="_blank" rel="noopener noreferrer">Learning Collective Variables with Synthetic Data Augmentation through <span class="nowrap">Physics-Inspired</span> Geodesic Interpolation</a></h3>
+                            <p class="paper-meta">
+                                <span>Journal of Chemical Theory and Computation</span>
+                                <a class="repo" href="https://github.com/learningmatter-mit/geodesic-interpolation-cv" target="_blank" rel="noopener noreferrer" aria-label="geodesic-interpolation-cv on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github-mark"></use></svg><span>geodesic-interpolation-cv</span></a>
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+        </main>
 
-                <li class="publication">
-                    <h3 class="publication-title"><a href="https://www.nature.com/articles/s41467-025-59543-2" target="_blank" rel="noopener noreferrer">Interpolation and Differentiation of Alchemical Degrees of Freedom in Machine Learning Interatomic Potentials</a></h3>
-                    <p class="publication-meta">Nature Communications · 2025</p>
-                </li>
-
-                <li class="publication">
-                    <h3 class="publication-title"><a href="https://arxiv.org/abs/2504.15370" target="_blank" rel="noopener noreferrer">Transferable Learning of Reaction Pathways from Geometric Priors</a></h3>
-                    <p class="publication-meta">Journal of Physical Chemistry Letters · 2025</p>
-                </li>
-
-                <li class="publication">
-                    <h3 class="publication-title"><a href="https://pubs.acs.org/doi/10.1021/acs.jctc.4c00435" target="_blank" rel="noopener noreferrer">Learning Collective Variables with Synthetic Data Augmentation through Physics-Inspired Geodesic Interpolation</a></h3>
-                    <p class="publication-meta">Journal of Chemical Theory and Computation · 2024</p>
-                </li>
-
-                <li class="publication">
-                    <h3 class="publication-title"><a href="https://pubs.acs.org/doi/10.1021/acs.jctc.2c01271" target="_blank" rel="noopener noreferrer">Enhanced Sampling for Free Energy Profiles with Post-Transition-State Bifurcations</a></h3>
-                    <p class="publication-meta">Journal of Chemical Theory and Computation · 2023</p>
-                </li>
-            </ul>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <blockquote class="completion-quote" aria-live="polite" aria-atomic="true">
-            <p id="footer-quote">We are actually the children of the arrow of time, of evolution, not its progenitors.</p>
-            <cite id="footer-quote-source">— Ilya Prigogine</cite>
-        </blockquote>
-        <button class="quote-refresh" id="quote-refresh" type="button" aria-label="Show another quote" title="Show another quote">
-            <span aria-hidden="true">↻</span>
-        </button>
-    </footer>
+        <footer class="row closing">
+            <div><button class="resample" id="resample" type="button" aria-label="Resample: show another quote" title="Show another quote">resample</button></div>
+            <blockquote class="quote" id="quote">
+                <p class="quote-text" id="quote-text" aria-hidden="true">We are actually the children of the arrow of time, of evolution, not its progenitors.</p>
+                <div aria-live="polite" aria-atomic="true">
+                    <p class="visually-hidden" id="quote-spoken">We are actually the children of the arrow of time, of evolution, not its progenitors.</p>
+                    <cite id="quote-source">— Ilya Prigogine</cite>
+                </div>
+            </blockquote>
+        </footer>
+    </div>
 
     <script>
         const emailLink = document.getElementById('email-link');
@@ -445,27 +472,82 @@
             }
         ];
 
-        const footerQuote = document.getElementById('footer-quote');
-        const footerQuoteSource = document.getElementById('footer-quote-source');
-        const quoteRefresh = document.getElementById('quote-refresh');
-        let selectedQuoteIndex = -1;
+        const quote = document.getElementById('quote');
+        const quoteText = document.getElementById('quote-text');
+        const quoteSpoken = document.getElementById('quote-spoken');
+        const quoteSource = document.getElementById('quote-source');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-        const showRandomQuote = () => {
-            let nextQuoteIndex = Math.floor(Math.random() * completionQuotes.length);
+        // The old quote dissolves into random letters, then the next one settles out of them.
+        const dissolveMs = 350;
+        const settleMs = 1100;
+        let selectedQuoteIndex = Math.floor(Math.random() * completionQuotes.length);
+        let settling = null;
 
-            if (completionQuotes.length > 1 && nextQuoteIndex === selectedQuoteIndex) {
-                const offset = 1 + Math.floor(Math.random() * (completionQuotes.length - 1));
-                nextQuoteIndex = (selectedQuoteIndex + offset) % completionQuotes.length;
+        const showQuote = (index, visibleText = completionQuotes[index].text) => {
+            quoteText.textContent = visibleText;
+
+            if (quoteSpoken.textContent !== completionQuotes[index].text) {
+                quoteSpoken.textContent = completionQuotes[index].text;
+                quoteSource.textContent = `— ${completionQuotes[index].source}`;
             }
-
-            selectedQuoteIndex = nextQuoteIndex;
-            footerQuote.textContent = completionQuotes[selectedQuoteIndex].text;
-            footerQuoteSource.textContent = `— ${completionQuotes[selectedQuoteIndex].source}`;
         };
 
-        quoteRefresh.addEventListener('click', showRandomQuote);
-        showRandomQuote();
+        const randomLetter = () => String.fromCharCode(97 + Math.floor(Math.random() * 26));
 
+        // Each letter has its own random threshold, so letters change one by one as the noise level moves.
+        const withNoise = (text, thresholds, level) => [...text].map((letter, i) => {
+            if (!/[a-z]/i.test(letter) || thresholds[i] >= level) return letter;
+            return letter === letter.toUpperCase() ? randomLetter().toUpperCase() : randomLetter();
+        }).join('');
+
+        const resample = () => {
+            if (settling) return;
+
+            const previous = selectedQuoteIndex;
+            const offset = 1 + Math.floor(Math.random() * (completionQuotes.length - 1));
+            const next = (previous + offset) % completionQuotes.length;
+            selectedQuoteIndex = next;
+
+            if (reducedMotion.matches) {
+                showQuote(next);
+                return;
+            }
+
+            const thresholds = (index) => [...completionQuotes[index].text].map(() => Math.random());
+            const dissolve = thresholds(previous);
+            const settle = thresholds(next);
+            const start = performance.now();
+
+            settling = setInterval(() => {
+                const elapsed = performance.now() - start;
+
+                if (elapsed < dissolveMs) {
+                    showQuote(previous, withNoise(completionQuotes[previous].text, dissolve, elapsed / dissolveMs));
+                    return;
+                }
+
+                const noise = 1 - (elapsed - dissolveMs) / settleMs;
+
+                if (noise > 0) {
+                    showQuote(next, withNoise(completionQuotes[next].text, settle, noise));
+                    return;
+                }
+
+                clearInterval(settling);
+                settling = null;
+                showQuote(next);
+            }, 55);
+        };
+
+        document.getElementById('resample').addEventListener('click', resample);
+
+        // Clicking the quote works too, unless someone is selecting its text.
+        quote.addEventListener('click', () => {
+            if (window.getSelection().isCollapsed) resample();
+        });
+
+        showQuote(selectedQuoteIndex);
     </script>
 </body>
 </html>
